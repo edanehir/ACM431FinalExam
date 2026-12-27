@@ -2,7 +2,9 @@ package edu.yeditepe.acm431.taskmanager.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import edu.yeditepe.acm431.taskmanager.data.Task
 import edu.yeditepe.acm431.taskmanager.data.TaskRepository
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -26,7 +28,15 @@ class TaskViewModel : ViewModel() {
     private fun observeTasks() {
         viewModelScope.launch {
             // TODO Q4-2: Collect repository.observeTasks().
-            // For each emitted list, update _uiState.tasks and set isLoading = false.
+            val activeTasks: Flow<List<Task>> =
+                task.observeTasks()
+                    .map { tasks -> tasks.filter { task.isActive } }
+            viewModelScope.launch {
+                activeTasks.collect { tasks ->
+                    _uiState.update { it.copy(tasks = tasks) }
+                }
+
+                // For each emitted list, update _uiState.tasks and set isLoading = false.
             // The UI should receive every subsequent repository update.
             _uiState.update { current -> current.copy(isLoading = false) }
         }
@@ -38,7 +48,14 @@ class TaskViewModel : ViewModel() {
     fun addTask(title: String) {
         // TODO Q3-3: Launch a coroutine in viewModelScope.
         // Call repository.addTask(title) inside that coroutine.
-    }
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true, error = null) }
+            try {
+                val tasks = repository.addTask(title,)
+                }
+            }
+
+        }
 
     /**
      * Q3 – Update a task's completion status through the repository.
@@ -46,5 +63,19 @@ class TaskViewModel : ViewModel() {
     fun updateTaskCompletion(taskId: Int, isCompleted: Boolean) {
         // TODO Q3-4: Launch a coroutine in viewModelScope.
         // Call repository.updateTaskCompletion(taskId, isCompleted).
+        try {
+            val tasks = repository.updateTaskCompletion()
+            _uiState.update {
+                tasks = it
+                    taskId = Int
+                    isCompleted = true
+                )
+            }
+        } catch (e: ) {
+            _uiState.update {
+                it.copy(isCompleted) "Completed" else "Not Completed")
+            }
+        }
+
     }
 }
