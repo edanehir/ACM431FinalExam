@@ -97,7 +97,8 @@ fun TaskScreenContent(
             when {
                 uiState.isLoading -> {
                     // TODO Q5-1: Display a CircularProgressIndicator.
-                    Text
+
+                    Text (CircularProgressIndicator)
 
                 }
 
@@ -108,7 +109,7 @@ fun TaskScreenContent(
 
                 else -> {
                     // TODO Q1-1: Display uiState.tasks in a LazyColumn.
-                    Text
+                    Text(uiState)
                     // Reuse TaskItem for every row.
                     // TODO Q2-2: Pass a callback that calls
                     // onTaskCompletionChange(task.id, newCompletionValue).

@@ -2,7 +2,6 @@ package edu.yeditepe.acm431.taskmanager.data
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flowOf
 
 /**
@@ -28,6 +27,7 @@ class TaskRepository {
      */
     fun observeTasks(): Flow<List<Task>> {
         // TODO Q4-1: Return the task stream as a read-only Flow.
+        return _tasks.asStateFlow("read-only").
         // Hint: use _tasks.asStateFlow().
         return flowOf(initialTasks)
     }
@@ -35,8 +35,9 @@ class TaskRepository {
     /**
      * Q3 – Add a task to the in-memory collection.
      */
-    suspend fun addTask(title: String) {
+    suspend fun addTask(title: String, unique: Int) {
         // TODO Q3-1: Create a Task with a unique id and append it to _tasks.value.
+        Task(id = unique).append(_tasks.value)
         // Suggested description: "No description provided."
         // Do not replace the entire existing list.
     }
